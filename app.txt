@@ -1,0 +1,187 @@
+// // import React, { useEffect } from 'react';
+// // import { NavigationContainer } from '@react-navigation/native';
+// // import { createStackNavigator } from '@react-navigation/stack';
+// //  import VideoPlayerScreen from './src/components/VideoPlayerScreen'
+// //  import HomeScreen from './src/components/HomeScreen'
+// //  import TVVideoPlayer01 from './src/components/screens/TVVideoPlayer01'
+// //  import WebViewScreen from './src/components/screens/WebViewScreen'
+// //  import PairScreen from './src/components/screens/PairScreen'
+// // import Orientation from 'react-native-orientation-locker';
+
+
+
+// // const Stack = createStackNavigator();
+
+// // export default function App() {
+// //    useEffect(() => {
+// //     Orientation.lockToLandscape();     // 👉 Force Landscape
+// //     return () => {
+// //       Orientation.unlockAllOrientations(); // Reset on exit
+// //     };
+// //   }, []);
+
+
+
+// //   return (
+// //     <NavigationContainer>
+// //       <Stack.Navigator
+// //         screenOptions={{
+// //           headerShown: false,
+// //         }}>
+// //         <Stack.Screen name="React js" component={WebViewScreen} />
+// //         <Stack.Screen name="PairScreen" component={PairScreen} />
+// //         <Stack.Screen name="TVVideoPlayer01" component={TVVideoPlayer01} />
+// //         <Stack.Screen name="VideoPlayerScreen" component={VideoPlayerScreen} />
+// //         <Stack.Screen name="HomeScreen" component={HomeScreen} />
+// //       </Stack.Navigator>
+// //     </NavigationContainer>
+// //   );
+// // }
+
+// // new code 
+
+import React, { useEffect, useRef } from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import Orientation from "react-native-orientation-locker";
+
+import WebViewScreen from "./src/components/screens/WebViewScreen";
+import PairScreen from "./src/components/screens/PairScreen";
+import TVVideoPlayer01 from "./src/components/screens/TVVideoPlayer01";
+import VideoPlayerScreen from "./src/components/VideoPlayerScreen";
+import HomeScreen from "./src/components/HomeScreen";
+import SplashScreen from './src/components/screens/SplashScreen'
+import Advertisementvideo from './src/components/screens/Advertisementvideo'
+import Demovideoplayer from './src/components/screens/Demovideoplayer'
+
+const Stack = createStackNavigator();
+
+export default function App() {
+ 
+  return (
+    <NavigationContainer>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="PairScreen" component={PairScreen} />
+        <Stack.Screen name="VideoPlayerScreen" component={Advertisementvideo} />
+        {/* <Stack.Screen name="VideoPlayerScreen" component={Demovideoplayer} /> */}
+        {/* <Stack.Screen name="VideoPlayerScreen" component={VideoPlayerScreen} /> */}
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}
+
+
+// // android:usesCleartextTraffic="${usesCleartextTraffic}"
+
+
+// import React, { useState,useEffect } from "react";
+// import { SafeAreaView, StyleSheet, Button, View,Dimensions,Image,useWindowDimensions } from "react-native";
+// import VideoRotateView from "./src/native/VideoRotateView";
+// import { io } from "socket.io-client";
+// // import Video from "react-native-video";
+
+// export default function App() {
+
+//   // const [angle, setAngle] = useState(90);
+//  const [layout, setLayout] = useState("LANDSCAPE");
+//  const [videoUrl, setVideoUrl] = useState(null);
+//  console.log(videoUrl)
+//   const { width, height } = Dimensions.get("window");
+//   // const { width, height } = useDimensions.get("window");
+
+
+//   useEffect(() => {
+//     const socket = io("http://192.168.1.36:8080");
+//      // Listen for server messages
+//     socket.on("message", (data) => {
+//       console.log("Socket.IO Message Received:", data);
+//        socket.on("connect", () => {
+//       console.log("Socket.IO Connected ✅", socket.id);
+//     });
+
+//       try {
+//         // If the server sends JSON, parse it
+//         if (data.type === "VIDEO_UPDATE") {
+//           console.log("Received video:", data.url);
+//           setVideoUrl(data.url);
+//         }
+        
+//       } catch (err) {
+//         console.log("JSON parse error:", err);
+//       }
+//     });
+
+
+//     socket.on("SET_ORIENTATION", (mode) => {
+//       setLayout(mode);
+//     });
+
+//     return () => socket.disconnect();
+//   }, []);
+
+//   const rotatedStyle = {
+//     width: layout === "PORTRAIT" ? height : width,
+//     height: layout === "PORTRAIT" ? width : height,
+    
+//   };
+//   console.log(rotatedStyle)
+
+//   const angle = layout === "PORTRAIT" ? 270 : 0;
+
+//   const uri = "http://192.168.1.36:5173/public/ad1.mp4"; // demo
+//   // const uri = "https://www.w3schools.com/html/mov_bbb.mp4"; // demo
+
+//   return (
+//     <View style={styles.container}>
+     
+//      { videoUrl ? (
+//        <VideoRotateView
+//          style={[styles.media,rotatedStyle,]}
+//         source={videoUrl}
+//         rotate={angle}
+//         autoplay={true}
+//         repeat={true}
+//         resizeMode='contain'
+//            // contain | cover | stretch
+        
+//       />
+//       ) : (
+//         <Image
+//           source={require("./assets/images/01.jpg")}
+//           style={[styles.media, rotatedStyle,rotatedStyle,{transform: [{ rotate: layout === "PORTRAIT" ? "90deg" : "0deg" }],}]}
+//           resizeMode='contain'
+         
+//         />
+//       )} 
+    
+//        {/* <View style={styles.controls}>
+//         <Button title="Rotate 0°" onPress={() => setAngle(0)} />
+//         <Button title="Rotate 90°" onPress={() => setAngle(90)} />
+//         <Button title="Rotate 270°" onPress={() => setAngle(270)} />
+//       </View> */}
+
+//     </View>
+//   );
+// }
+
+// const styles = StyleSheet.create({
+//   container: { 
+//     flex: 1, 
+//     justifyContent:"center",
+//     alignItems:"center",
+//     backgroundColor: "#000" ,
+//     // position:"absolute",
+
+//   },
+
+//     media: {
+//     position: "absolute",
+//     width: Dimensions.get("window").width,
+//     height: Dimensions.get("window").height,
+
+//   }
+  
+// });
+
+
+
